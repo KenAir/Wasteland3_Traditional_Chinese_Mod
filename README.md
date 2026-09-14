@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Game: Wasteland 3](https://img.shields.io/badge/Game-Wasteland%203-blue.svg)](https://store.steampowered.com/app/719040/Wasteland_3/)
 [![Platform: Steam / GOG](https://img.shields.io/badge/Platform-Steam%20%7C%20GOG-lightgrey.svg)]()
-[![Status: Complete](https://img.shields.io/badge/Status-100%25%20Completed-brightgreen.svg)]()
+[![Status: Complete](https://img.shields.io/badge/Status-Completed-brightgreen.svg)]()
 
 ---
 
@@ -28,19 +28,19 @@
 ## 📖 專案簡介 / Project Overview
 
 ### 【繁體中文】
-本專案為經典末日戰術角色扮演神作《荒野遊俠 3》（*Wasteland 3*）提供全文本 **100% 完整精準繁體中文本地化支援**，並內建高相容性的動態 CJK 字型修復與 Addressables 繞過引擎，徹底解決官方預設未支援中文字型而導致方框（□）或缺字的問題。
+本專案為《荒野遊俠 3》（*Wasteland 3*）提供全文本**完整繁體中文本地化支援**，並內建動態 CJK 字型修復與 Addressables 繞過引擎，解決官方預設未支援中文字型而導致方框（□）或缺字的問題。
 
 * **適用版本**：*Wasteland 3*（Steam / GOG 最新官方正式版相容）
 * **支援範圍**：支援全 DLC（包含《鋼鐵鎮之爭 / The Steeltown》與《聖光神聖復興 / Cult of the Holy Radiation》）及純本體。
 * **語言槽位**：替換葡萄牙語槽位（Português）。
-* **翻譯規模**：**81,272 條**字串全量精準翻譯，涵蓋 **1,761 張**字串表（含主線劇情、全支線任務、對白分岐、隊友閒聊、物品技能、終端機日誌、世界觀典籍與使用者介面）。
-* **品質標準**：經過嚴格的上下文校對、跨表衝突檢測、滑動窗口位移排查與雙段式語意審查，保留廢土特有的黑色幽默、俚語與專屬術語風格。
+* **翻譯規模**：涵蓋全遊戲共 **81,272 條**字串、**1,761 張**字串表（含主線劇情、全支線任務、對白分支、隊友閒聊、物品技能、終端機日誌、世界觀典籍與使用者介面）。
+* **文本校對**：經過上下文校對與格式排查，盡可能保留廢土特有的黑色幽默、俚語與專屬術語風格。
 * **字型技術**：採用開源 BepInEx / Doorstop 架構，動態掛載 TextMeshPro CJK 字型資產並無損繞過 Addressables 雜湊檢驗，不修改官方 catalog.json 核心檔案，安全純淨。
 
 ---
 
 ### 【English】
-This project provides a 100% complete Traditional Chinese localization for *Wasteland 3*, integrated with a dynamic runtime CJK font patcher and Addressables asset bundle bypass loader.
+This project provides a complete Traditional Chinese localization for *Wasteland 3*, integrated with a dynamic runtime CJK font patcher and Addressables asset bundle bypass loader.
 
 * **Target Game**: *Wasteland 3* (Steam / GOG, Latest Version, Base game + All DLCs supported)
 * **Language Slot**: Replaces Portuguese (Português)
