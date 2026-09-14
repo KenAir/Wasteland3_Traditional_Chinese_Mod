@@ -1,4 +1,4 @@
-# 荒野遊俠 3 (Wasteland 3) — 100% 完整繁體中文本地化與字型修復補丁
+# 荒野遊俠 3 (Wasteland 3) — 完整繁體中文本地化與字型修復補丁
 # Traditional Chinese Localization & CJK Font Fix Mod
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
