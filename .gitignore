@@ -1,3 +1,8 @@
+# Build outputs
+src/**/bin/
+src/**/obj/
+*.userprof
+
 # OS generated files
 Thumbs.db
 ehthumbs.db
@@ -5,13 +10,21 @@ Desktop.ini
 \.BIN/
 .DS_Store
 
+# Installer / runtime caches (never ship game-generated interop)
+.cache/
+font_engine/BepInEx/cache/
+font_engine/BepInEx/interop/
+font_engine/BepInEx/LogOutput.log
+dist/
+*.zip
+
 # Logs and backups
 *.log
 *.tmp
 *.bak
 *.original.bak
 
-# IDE & Editor caches
+# IDE
 .vs/
 .idea/
 .vscode/
