@@ -1,12 +1,13 @@
 ﻿# ===============================================================================
-#   Wasteland 3 (荒野遊俠 3) - 繁體中文化與字型修復安裝程式
+#   Wasteland 3 (荒野遊俠 3) - 繁體中文化與字型修復安裝程式 (v1.0.1)
 # ===============================================================================
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$ErrorActionPreference = "Stop"
 $Host.UI.RawUI.WindowTitle = "荒野遊俠 3 (Wasteland 3) - 繁體中文化與字型修復安裝程式"
 
 Write-Host "===============================================================================" -ForegroundColor Cyan
 Write-Host "  荒野遊俠 3 (Wasteland 3)" -ForegroundColor Yellow
-Write-Host "  繁體中文 (台灣/香港/通用) 本地化模組 + CJK 字型修復 一鍵安裝程式" -ForegroundColor Yellow
+Write-Host "  繁體中文 (台灣/香港/通用) 本地化模組 + CJK 字型修復 一鍵安裝程式 v1.0.1" -ForegroundColor Yellow
 Write-Host "  Traditional Chinese Localization and CJK Font Fix Installer" -ForegroundColor Cyan
 Write-Host "===============================================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -128,7 +129,7 @@ Write-Host "[已鎖定遊戲目錄 / Game Directory Found]:" -ForegroundColor Gr
 Write-Host " -> $gameDir" -ForegroundColor White
 Write-Host ""
 
-# 3. 檢查安裝包必備檔案
+# 3. 檢查安裝包必備檔案完整性
 $srcLocDir = Join-Path $scriptDir "localization"
 $srcFontDir = Join-Path $scriptDir "font_engine"
 
@@ -136,16 +137,31 @@ $bundleName = "oei_assets_stringtabledata_portuguese_a7cac1038f64de16710ef4c0006
 $srcBundle = Join-Path $srcLocDir $bundleName
 
 $winHttp = Join-Path $srcFontDir "winhttp.dll"
+$doorstopIni = Join-Path $srcFontDir "doorstop_config.ini"
 $fontAsset = Join-Path $srcFontDir "arialuni_sdf_u2019"
 $patcherDll = Join-Path $srcFontDir "BepInEx\plugins\WL3CJKFontPatcher.dll"
+$monoLib = Join-Path $srcFontDir "mono\MonoBleedingEdge\EmbedRuntime\mono-2.0-sgen.dll"
+$monoCorlib = Join-Path $srcFontDir "mono\Managed\mscorlib.dll"
 
-if (-not (Test-Path $srcBundle)) {
-    Write-Host "[錯誤 / ERROR] 找不到 localization\$bundleName，語言包檔案不完整！" -ForegroundColor Red
-    Read-Host "按 Enter 鍵退出..."
-    exit 1
+$payloadChecks = @(
+    @{ Path = $srcBundle; Name = "語言包 ($bundleName)" },
+    @{ Path = $winHttp; Name = "Doorstop 載入器 (winhttp.dll)" },
+    @{ Path = $doorstopIni; Name = "Doorstop 設定 (doorstop_config.ini)" },
+    @{ Path = $fontAsset; Name = "CJK 字型資產 (arialuni_sdf_u2019)" },
+    @{ Path = $patcherDll; Name = "字型修復插件 (WL3CJKFontPatcher.dll)" },
+    @{ Path = $monoLib; Name = "Mono 執行期核心 (mono-2.0-sgen.dll)" },
+    @{ Path = $monoCorlib; Name = "Mono 基礎函式庫 (mscorlib.dll)" }
+)
+
+$payloadValid = $true
+foreach ($item in $payloadChecks) {
+    if (-not (Test-Path -LiteralPath $item.Path)) {
+        Write-Host "[錯誤 / ERROR] 安裝包缺少必要組件: $($item.Name)" -ForegroundColor Red
+        $payloadValid = $false
+    }
 }
-if (-not (Test-Path $winHttp) -or -not (Test-Path $fontAsset) -or -not (Test-Path $patcherDll)) {
-    Write-Host "[錯誤 / ERROR] 字型引擎與載入器組件不完整，請確認解壓縮無遺漏！" -ForegroundColor Red
+if (-not $payloadValid) {
+    Write-Host "[錯誤] 安裝包不完整，請確認解壓縮無遺漏後重新執行！" -ForegroundColor Red
     Read-Host "按 Enter 鍵退出..."
     exit 1
 }
@@ -153,7 +169,12 @@ if (-not (Test-Path $winHttp) -or -not (Test-Path $fontAsset) -or -not (Test-Pat
 # 4. 部署語言包 (替換葡萄牙語 Bundle)
 Write-Host "[1/2] 正在安裝繁體中文語言包至遊戲資料目錄..." -ForegroundColor Cyan
 $destBundleDir = Join-Path $gameDir "WL3_Data\StreamingAssets\aa\StandaloneWindows64"
-if (-not (Test-Path $destBundleDir)) {
+if (-not (Test-Path -LiteralPath $destBundleDir)) {
+    if (-not (Test-Path -LiteralPath (Join-Path $gameDir "WL3_Data"))) {
+        Write-Host "[錯誤] 遊戲目錄結構不符合 Wasteland 3（缺少 WL3_Data），終止安裝！" -ForegroundColor Red
+        Read-Host "按 Enter 鍵退出..."
+        exit 1
+    }
     New-Item -ItemType Directory -Path $destBundleDir -Force | Out-Null
 }
 
@@ -161,44 +182,64 @@ $destBundlePath = Join-Path $destBundleDir $bundleName
 $bakBundlePath = Join-Path $destBundleDir ($bundleName + ".original.bak")
 
 # 若尚未建立過原始檔案備份，先進行備份
-if ((Test-Path $destBundlePath) -and (-not (Test-Path $bakBundlePath))) {
-    $existingSize = (Get-Item $destBundlePath).Length
+if ((Test-Path -LiteralPath $destBundlePath) -and (-not (Test-Path -LiteralPath $bakBundlePath))) {
+    $existingSize = (Get-Item -LiteralPath $destBundlePath).Length
     # 原始未修改葡語包大小約 1.6MB
     if ($existingSize -lt 3000000) {
         Write-Host "      -> 備份原始葡萄牙語檔案至: $bundleName.original.bak" -ForegroundColor Gray
-        Copy-Item -Path $destBundlePath -Destination $bakBundlePath -Force
+        Copy-Item -LiteralPath $destBundlePath -Destination $bakBundlePath -Force
     }
 }
 
-Copy-Item -Path $srcBundle -Destination $destBundlePath -Force
-Write-Host "      -> 語言包部署完成！(替換條目: 81,272 條繁體中文字串)" -ForegroundColor Green
+Copy-Item -LiteralPath $srcBundle -Destination $destBundlePath -Force
+Write-Host "      -> 語言包部署完成！(覆蓋條目: 81,272 條繁體中文字串)" -ForegroundColor Green
 
 # 5. 部署字型引擎與 BepInEx 插件
 Write-Host ""
-Write-Host "[2/2] 正在安裝動態字型修復引擎與 Addressables 繞過插件..." -ForegroundColor Cyan
+Write-Host "[2/2] 正在安裝動態字型修復引擎與 Mono 執行環境..." -ForegroundColor Cyan
 
 # 複製根目錄組件
-Copy-Item -Path $winHttp -Destination (Join-Path $gameDir "winhttp.dll") -Force
-Copy-Item -Path (Join-Path $srcFontDir "doorstop_config.ini") -Destination (Join-Path $gameDir "doorstop_config.ini") -Force
-Copy-Item -Path $fontAsset -Destination (Join-Path $gameDir "arialuni_sdf_u2019") -Force
+Copy-Item -LiteralPath $winHttp -Destination (Join-Path $gameDir "winhttp.dll") -Force
+Copy-Item -LiteralPath $doorstopIni -Destination (Join-Path $gameDir "doorstop_config.ini") -Force
+Copy-Item -LiteralPath $fontAsset -Destination (Join-Path $gameDir "arialuni_sdf_u2019") -Force
 
-# 複製 BepInEx 架構
+# 複製 mono 執行環境 (自包含閉合依賴)
+$srcMono = Join-Path $srcFontDir "mono"
+Copy-Item -LiteralPath $srcMono -Destination $gameDir -Recurse -Force
+Write-Host "      -> Mono 執行環境部署完成。" -ForegroundColor Gray
+
+# 複製 BepInEx 架構 (保留使用者已有設定)
 $srcBepInEx = Join-Path $srcFontDir "BepInEx"
-$destBepInEx = Join-Path $gameDir "BepInEx"
-
-Copy-Item -Path $srcBepInEx -Destination $gameDir -Recurse -Force
+Copy-Item -LiteralPath $srcBepInEx -Destination $gameDir -Recurse -Force
 Write-Host "      -> 字型引擎配置完成！(成功載入 TextMeshPro CJK 字型與免改 catalog 繞過修補)" -ForegroundColor Green
 
-# 6. 驗證安裝結果
+# 6. 驗證安裝結果 (防呆健全性檢查)
 Write-Host ""
 Write-Host "正在驗證安裝完整性..." -ForegroundColor Gray
 
-$checkBundle = Test-Path $destBundlePath
-$checkWinHttp = Test-Path (Join-Path $gameDir "winhttp.dll")
-$checkFont = Test-Path (Join-Path $gameDir "arialuni_sdf_u2019")
-$checkPatcher = Test-Path (Join-Path $gameDir "BepInEx\plugins\WL3CJKFontPatcher.dll")
+$verifyItems = @(
+    @{ Path = $destBundlePath; Name = "繁中語言包 Bundle" },
+    @{ Path = (Join-Path $gameDir "winhttp.dll"); Name = "Doorstop 載入器 (winhttp.dll)" },
+    @{ Path = (Join-Path $gameDir "doorstop_config.ini"); Name = "Doorstop 設定檔" },
+    @{ Path = (Join-Path $gameDir "arialuni_sdf_u2019"); Name = "CJK 字型資產" },
+    @{ Path = (Join-Path $gameDir "mono\MonoBleedingEdge\EmbedRuntime\mono-2.0-sgen.dll"); Name = "Mono 核心庫 (mono-2.0-sgen.dll)" },
+    @{ Path = (Join-Path $gameDir "mono\Managed\mscorlib.dll"); Name = "Mono 基礎庫 (mscorlib.dll)" },
+    @{ Path = (Join-Path $gameDir "BepInEx\core\BepInEx.IL2CPP.dll"); Name = "BepInEx 核心" },
+    @{ Path = (Join-Path $gameDir "BepInEx\plugins\WL3CJKFontPatcher.dll"); Name = "字型修補插件" }
+)
 
-if ($checkBundle -and $checkWinHttp -and $checkFont -and $checkPatcher) {
+$allOk = $true
+foreach ($v in $verifyItems) {
+    if (Test-Path -LiteralPath $v.Path) {
+        Write-Host "  [OK] $($v.Name)" -ForegroundColor Green
+    } else {
+        Write-Host "  [--] $($v.Name)" -ForegroundColor Red
+        $allOk = $false
+    }
+}
+
+Write-Host ""
+if ($allOk) {
     Write-Host "===============================================================================" -ForegroundColor Green
     Write-Host "[安裝成功 / Installation Succeeded!]" -ForegroundColor Green
     Write-Host ""
@@ -208,13 +249,14 @@ if ($checkBundle -and $checkWinHttp -and $checkFont -and $checkPatcher) {
     Write-Host "  1. 正常啟動《荒野遊俠 3》（Wasteland 3）遊戲。" -ForegroundColor White
     Write-Host "  2. 進入主選單「OPTIONS」(選項) ->「LANGUAGE」(語言)。" -ForegroundColor White
     Write-Host "  3. 在語言清單中選擇「Português」(葡萄牙語)。" -ForegroundColor White
-    Write-Host "  4. 全遊戲文字將立即切換為高品質繁體中文，中文字體清晰完整！" -ForegroundColor White
+    Write-Host "  4. 全遊戲文字將立即切換為繁體中文，所有介面與對白即刻生效！" -ForegroundColor White
     Write-Host "===============================================================================" -ForegroundColor Green
 } else {
     Write-Host "===============================================================================" -ForegroundColor Red
     Write-Host "[警告 / Warning: 部份檔案驗證未通過]" -ForegroundColor Red
     Write-Host "請檢查遊戲資料夾讀寫權限，或確認防毒軟體未阻擋 winhttp.dll。" -ForegroundColor Yellow
     Write-Host "===============================================================================" -ForegroundColor Red
+    exit 1
 }
 
 Write-Host ""

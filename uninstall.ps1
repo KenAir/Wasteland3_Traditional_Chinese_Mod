@@ -1,11 +1,12 @@
 ﻿# ===============================================================================
-#   Wasteland 3 (荒野遊俠 3) - 繁體中文化與字型修復還原程式
+#   Wasteland 3 (荒野遊俠 3) - 繁體中文化與字型修復還原程式 (v1.0.1)
 # ===============================================================================
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$Host.UI.RawUI.WindowTitle = "荒野遊俠 3 (Wasteland 3) - 還原原始英文/官方設定"
+$ErrorActionPreference = "Stop"
+$Host.UI.RawUI.WindowTitle = "荒野遊俠 3 (Wasteland 3) - 還原原始官方設定"
 
 Write-Host "===============================================================================" -ForegroundColor Cyan
-Write-Host "  荒野遊俠 3 (Wasteland 3) - 模組還原程式 (Uninstaller)" -ForegroundColor Yellow
+Write-Host "  荒野遊俠 3 (Wasteland 3) - 模組安全還原程式 (Uninstaller) v1.0.1" -ForegroundColor Yellow
 Write-Host "===============================================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -91,35 +92,55 @@ $destBundleDir = Join-Path $gameDir "WL3_Data\StreamingAssets\aa\StandaloneWindo
 $destBundlePath = Join-Path $destBundleDir $bundleName
 $bakBundlePath = Join-Path $destBundleDir ($bundleName + ".original.bak")
 
-if (Test-Path $bakBundlePath) {
-    Write-Host "[1/2] 正在還原原始葡萄牙語語言包..." -ForegroundColor Cyan
-    Copy-Item -Path $bakBundlePath -Destination $destBundlePath -Force
-    Remove-Item -Path $bakBundlePath -Force
+Write-Host "[1/2] 還原語言包..." -ForegroundColor Cyan
+if (Test-Path -LiteralPath $bakBundlePath) {
+    Copy-Item -LiteralPath $bakBundlePath -Destination $destBundlePath -Force
+    Remove-Item -LiteralPath $bakBundlePath -Force
     Write-Host "      -> 語言包已還原回官方原始檔案！" -ForegroundColor Green
 } else {
-    Write-Host "[1/2] 未發現備份檔案 .original.bak，保留現有檔案。" -ForegroundColor Yellow
+    Write-Host "      -> 未發現備份檔案 .original.bak，保留現有檔案。" -ForegroundColor Yellow
 }
 
-# 4. 停用/移除 BepInEx 字型注入
+# 4. 精準安全移除字型注入組件（嚴格保護其他 Mod）
 Write-Host ""
-Write-Host "[2/2] 正在停用字型注入載入器..." -ForegroundColor Cyan
+Write-Host "[2/2] 正在安全移除字型注入載入器（保留其他第三方插件與設定）..." -ForegroundColor Cyan
 
-$winHttp = Join-Path $gameDir "winhttp.dll"
-if (Test-Path $winHttp) {
-    Remove-Item -Path $winHttp -Force
-    Write-Host "      -> 已移除 winhttp.dll 載入器（遊戲恢復官方原生啟動流程）。" -ForegroundColor Green
+$filesToRemove = @(
+    "winhttp.dll",
+    "doorstop_config.ini",
+    "arialuni_sdf_u2019",
+    "BepInEx\plugins\WL3CJKFontPatcher.dll"
+)
+foreach ($rel in $filesToRemove) {
+    $target = Join-Path $gameDir $rel
+    if (Test-Path -LiteralPath $target) {
+        Remove-Item -LiteralPath $target -Force
+        Write-Host "      -> 已移除: $rel" -ForegroundColor Green
+    }
 }
 
-$patcherDll = Join-Path $gameDir "BepInEx\plugins\WL3CJKFontPatcher.dll"
-if (Test-Path $patcherDll) {
-    Remove-Item -Path $patcherDll -Force
-    Write-Host "      -> 已移除 WL3CJKFontPatcher 插件。" -ForegroundColor Green
+# 清理 mono runtime 目錄
+$monoDir = Join-Path $gameDir "mono"
+if (Test-Path -LiteralPath $monoDir) {
+    Remove-Item -LiteralPath $monoDir -Recurse -Force
+    Write-Host "      -> 已移除 mono 執行環境。" -ForegroundColor Green
+}
+
+# 清理 boot.config（若曾寫入 doorstop-enabled）
+$bootConfig = Join-Path $gameDir "WL3_Data\boot.config"
+if (Test-Path -LiteralPath $bootConfig) {
+    $lines = Get-Content -LiteralPath $bootConfig
+    $newLines = $lines | Where-Object { $_ -notmatch '(?i)doorstop-enabled' }
+    if ($lines.Count -ne $newLines.Count) {
+        Set-Content -LiteralPath $bootConfig -Value $newLines -Encoding UTF8
+        Write-Host "      -> 已清理 boot.config 中的 doorstop-enabled 標記。" -ForegroundColor Green
+    }
 }
 
 Write-Host ""
 Write-Host "===============================================================================" -ForegroundColor Green
 Write-Host "[還原完成 / Revert Completed!]" -ForegroundColor Green
-Write-Host "遊戲已還原為官方原生狀態。若需重新啟用中文化，隨時執行「一鍵安裝.bat」即可。" -ForegroundColor White
+Write-Host "遊戲已安全還原為官方原生狀態。若需重新啟用中文化，隨時執行「一鍵安裝.bat」即可。" -ForegroundColor White
 Write-Host "===============================================================================" -ForegroundColor Green
 Write-Host ""
 

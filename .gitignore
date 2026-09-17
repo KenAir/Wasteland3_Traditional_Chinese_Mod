@@ -15,3 +15,8 @@ Desktop.ini
 .vs/
 .idea/
 .vscode/
+
+# Build outputs
+bin/
+obj/
+

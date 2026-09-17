@@ -53,7 +53,7 @@ This project provides a complete Traditional Chinese localization for *Wasteland
 
 ### 【繁體中文】
 1. **下載與解壓縮**：
-   - 前往本倉庫的 [Releases 頁面](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases) 下載最新版本的壓縮包 Wasteland3_Traditional_Chinese_Mod_v1.0.zip。
+   - 前往本倉庫的 [Releases 頁面](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases) 下載最新版本的壓縮包 Wasteland3_Traditional_Chinese_Mod_v1.0.1.zip。
    - 解壓縮至任意資料夾（無論放在桌面、下載區或任何路徑皆可）。
 2. **執行一鍵安裝**：
    - 雙擊執行目錄中的 一鍵安裝.bat。
@@ -71,7 +71,7 @@ This project provides a complete Traditional Chinese localization for *Wasteland
 
 ### 【English】
 1. **Download & Extract**:
-   - Download Wasteland3_Traditional_Chinese_Mod_v1.0.zip from [Releases](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases).
+   - Download Wasteland3_Traditional_Chinese_Mod_v1.0.1.zip from [Releases](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases).
    - Extract the archive to any folder.
 2. **Run Installer**:
    - Double-click 一鍵安裝.bat.
@@ -139,6 +139,7 @@ This project provides a complete Traditional Chinese localization for *Wasteland
 * **開發團隊**：感謝 inXile Entertainment 與 Brian Fargo 創作了如此優秀的 WRPG 史詩傑作《Wasteland 3》。
 * **開源社群**：感謝 BepInEx 與 UnityDoorstop 團隊提供強大的載入架構。
 * **本地化協同**：感謝社群所有參與校對、術語統一與技術驗證的夥伴。
+* **社群貢獻**：特別感謝 [@NovaeIn](https://github.com/NovaeIn) 在 PR #1 中提出寶貴的 Addressables CRC 繞過思路與動態字型 Fallback 補掛機制！
 
 ---
 
