@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>WL3CJKFontPatcher</AssemblyName>
+    <RootNamespace>WL3CJKFontPatcher</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GameDir Condition="'$(GameDir)' == ''">L:\Game\Steam\steamapps\common\Wasteland 3</GameDir>
+    <BepInExDir>$(GameDir)\BepInEx</BepInExDir>
+  </PropertyGroup>
+
+  <!-- 優先用遊戲內已安裝的 BepInEx（不依賴 nuget.bepinex.dev） -->
+  <ItemGroup Condition="Exists('$(BepInExDir)\core\BepInEx.Core.dll')">
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(BepInExDir)\core\BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP" Condition="Exists('$(BepInExDir)\core\BepInEx.Unity.IL2CPP.dll')">
+      <HintPath>$(BepInExDir)\core\BepInEx.Unity.IL2CPP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.IL2CPP" Condition="Exists('$(BepInExDir)\core\BepInEx.IL2CPP.dll')">
+      <HintPath>$(BepInExDir)\core\BepInEx.IL2CPP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExDir)\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(BepInExDir)\core\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Common" Condition="Exists('$(BepInExDir)\core\Il2CppInterop.Common.dll')">
+      <HintPath>$(BepInExDir)\core\Il2CppInterop.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('$(BepInExDir)\interop')">
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(BepInExDir)\interop\Il2Cppmscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(BepInExDir)\interop\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule" Condition="Exists('$(BepInExDir)\interop\UnityEngine.AssetBundleModule.dll')">
+      <HintPath>$(BepInExDir)\interop\UnityEngine.AssetBundleModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro" Condition="Exists('$(BepInExDir)\interop\Unity.TextMeshPro.dll')">
+      <HintPath>$(BepInExDir)\interop\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule" Condition="Exists('$(BepInExDir)\interop\UnityEngine.TextRenderingModule.dll')">
+      <HintPath>$(BepInExDir)\interop\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(BepInExDir)\core')" Text="找不到 $(BepInExDir)\core — 請確認 GameDir，且遊戲已至少用 BepInEx 啟動過一次。" />
+    <Error Condition="!Exists('$(BepInExDir)\interop')" Text="找不到 $(BepInExDir)\interop — 請先成功啟動一次遊戲以產生 interop。" />
+  </Target>
+
+  <Target Name="CopyToGame" AfterTargets="Build" Condition="Exists('$(BepInExDir)\plugins')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BepInExDir)\plugins" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Copied $(TargetFileName) -> $(BepInExDir)\plugins" />
+  </Target>
+</Project>
