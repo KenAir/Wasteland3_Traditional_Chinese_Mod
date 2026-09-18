@@ -1,5 +1,5 @@
-﻿# ===============================================================================
-#   Wasteland 3 (荒野遊俠 3) - 繁體中文化與字型修復安裝程式 (v1.0.1)
+# ===============================================================================
+#   Wasteland 3 (荒野遊俠 3) - 繁體中文化與字型修復安裝程式 (v1.0.4)
 # ===============================================================================
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
@@ -7,7 +7,7 @@ $Host.UI.RawUI.WindowTitle = "荒野遊俠 3 (Wasteland 3) - 繁體中文化與�
 
 Write-Host "===============================================================================" -ForegroundColor Cyan
 Write-Host "  荒野遊俠 3 (Wasteland 3)" -ForegroundColor Yellow
-Write-Host "  繁體中文 (台灣/香港/通用) 本地化模組 + CJK 字型修復 一鍵安裝程式 v1.0.1" -ForegroundColor Yellow
+Write-Host "  繁體中文 (台灣/香港/通用) 本地化模組 + CJK 字型修復 一鍵安裝程式 v1.0.4" -ForegroundColor Yellow
 Write-Host "  Traditional Chinese Localization and CJK Font Fix Installer" -ForegroundColor Cyan
 Write-Host "===============================================================================" -ForegroundColor Cyan
 Write-Host ""

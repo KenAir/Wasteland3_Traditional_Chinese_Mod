@@ -53,7 +53,7 @@ This project provides a complete Traditional Chinese localization for *Wasteland
 
 ### 【繁體中文】
 1. **下載與解壓縮**：
-   - 前往本倉庫的 [Releases 頁面](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases) 下載最新版本的壓縮包 Wasteland3_Traditional_Chinese_Mod_v1.0.1.zip。
+   - 前往本倉庫的 [Releases 頁面](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases) 下載最新版本的壓縮包 Wasteland3_Traditional_Chinese_Mod_v1.0.4.zip。
    - 解壓縮至任意資料夾（無論放在桌面、下載區或任何路徑皆可）。
 2. **執行一鍵安裝**：
    - 雙擊執行目錄中的 一鍵安裝.bat。
@@ -71,7 +71,7 @@ This project provides a complete Traditional Chinese localization for *Wasteland
 
 ### 【English】
 1. **Download & Extract**:
-   - Download Wasteland3_Traditional_Chinese_Mod_v1.0.1.zip from [Releases](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases).
+   - Download Wasteland3_Traditional_Chinese_Mod_v1.0.3.zip from [Releases](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases).
    - Extract the archive to any folder.
 2. **Run Installer**:
    - Double-click 一鍵安裝.bat.
@@ -115,7 +115,10 @@ This project provides a complete Traditional Chinese localization for *Wasteland
 | Sergei Greatski | **格雷茨基** | 遊俠基地人事官 |
 | Victory Buchanan | **勝利·布坎南** | 大家長之么子（維克） |
 | Valor Buchanan | **瓦勒·布坎南** | 大家長次子 |
-| Liberty Buchanan | **自由·布坎南** | 大家長長女，叛軍領袖 |
+| Liberty Buchanan | **樂柏蒂·布坎南** | 大家長長女，叛軍領袖 |
+| Hundred Families | **百家** | 控制科羅拉多泉商業與政治的名門寡頭集團 |
+| Ironclad Cordite | **「鐵甲」柯戴特** | 東部平原軍閥，「行走的槍砲」 |
+| Lucia Wesson | **露西亞·韋森** | 百家韋森家族千金、遊俠隊友 |
 | Scar Collectors | **奪痕者** | 崇尚自殘與奴役的狂暴平原幫派 |
 | Steel-Trap | **鋼鐵陷阱** | 奪痕者首領 |
 | The Bizarre | **怪奇市集** | 怪物軍團控制的地下自由貿易中心 |
@@ -125,12 +128,63 @@ This project provides a complete Traditional Chinese localization for *Wasteland
 | Los Payasos | **帕亞索幫** | 喜愛利用笑氣與炸彈作惡的小丑幫派 |
 | Dorsey | **多爾西幫** | 意圖推翻大家長統治的本土叛軍 |
 | Garden of the Gods | **眾神花園** | 科羅拉多泉北側的重要地標 |
-| Broadmoor Heights | **布羅德莫高地** | 百大望族居住的高級豪宅區 |
+| Broadmoor Heights | **布羅德莫高地** | 百家望族居住的高級豪宅區 |
 | Toaster Repair | **烤麵包機維修** | 廢土系列招牌特色生活技能 |
 | Weird Science | **怪異科學** | 能量、高科技武器與道具精通技能 |
 | Nerd Stuff | **怪胎知識** | 終端機黑客入侵與機器人干擾技能 |
 | Hard Ass | **硬漢作風** | 威嚇與強硬施壓的社交交涉技能 |
 | Kiss Ass | **馬屁精** | 奉承與討好說服的社交交涉技能 |
+
+---
+
+## 🔄 版本更新歷程 / Release Changelog
+
+### v1.0.4 (2026-09-18)
+* **全庫 100% 逐鍵審核與精修結案（Batch A–H 完整閉環）**：
+  - 全遊戲 **81,203 條文本（1,761 張資料表）** 全數納入逐鍵清單 `review_manifest.jsonl`，達成 **100.0% 審核覆蓋率**（接受 71,100 筆、精確修正 1,008 筆、白名單 9,095 筆、0 漏審、0 未知）。
+  - **序章戰鬥語音補齊**：修復序章伏擊戰（`m2001_combatbarks_*`）中波瓦少校（Major Prasad）、多爾西叛軍、以及犧牲的亞利桑那遊騎兵隊員共 65 條長期遺留之英文戰鬥呼喊，補齊全中文沉浸體驗。
+  - **經典地名與俚語幽默精修**：
+    - 基地軍械庫閒聊中將初代廢土經典城鎮 `Needles` 荒謬機翻為「指甲」之歷史缺陷，精準校準為 **「針鎮」**。
+    - 甜菜諧音雙關機翻校正：「甜菜知道個鬼，我他媽哪會知道。」
+    - 吉普幫宗教口號校正：`items[1919]`「for the Gipper」由「為了大家長」校正為「為了吉普守護這片廢土！」。
+  - **核心陣營與重要角色全域深度收斂**：
+    - **Marshals（執法者）**：全庫收斂消除 611 處散落之「執法官／元帥們」，全數統一為 **「執法者」**（嚴格保護權元帥專屬尊稱「權元帥」）。
+    - **Markham（馬克漢）**：消除 41 處「馬克漢姆」，統一為 **「馬克漢」**。
+    - **Jodie Bell（茱蒂·貝爾）**：消除 23 處「喬迪」，統一為 **「茱蒂·貝爾 / 茱蒂」**。
+    - **The Bizarre（怪奇市集）**：消除 25 處「怪異地／古怪市」，統一為 **「怪奇市集」**。
+    - **Machine Commune（機器公社）**：消除 16 處「機械公社」，統一為 **「機器公社」**。
+    - **Cheyenne Mountain（夏安山）**：消除 10 處「夏延山」，統一為 **「夏安山」**。
+    - **Pizepi Joren（皮澤皮·喬倫）**：消除 7 處「皮潔皮／彼潔琵」，統一為 **「皮澤皮·喬倫 / 皮澤皮」**。
+    - **Scar Collectors（奪痕者）**：清除 59 處「傷痕收藏者／傷疤收集者」等雜亂異名，統一為 **「奪痕者」**。
+  - **純淨封包與防回歸體系**：
+    - 剔除先前版本夾帶之 `.git/` 冗餘，發布壓縮包體積由 169 MB 巨幅縮減至 **66.8 MB**（減肥 60%）。
+    - 自動化黃金防回歸測試集擴充至 **23 項全域斷言哨兵**，覆蓋全庫八大批次防護規則。
+    - 600 筆跨六大內容分層隨機盲審抽樣，P0/P1 缺陷率為 **0**。
+
+### v1.0.3 (2026-09-18)
+* **陣營與核心人物名詞深度收斂**：
+  - **Gippers**：100% 收斂為 **「吉普幫」**（修正歷史批次遺留之 127 筆「吉珀幫」）。
+  - **Godfishers**：100% 收斂為 **「神漁幫」**（修正 77 筆「拜神漁民 / 釣神者」）。
+  - **Scar Collectors**：100% 收斂為 **「奪痕者」**（清除 57 筆「傷痕收藏者 / 傷疤收集者 / 疤面收藏家 / 疤面幫」等雜亂異名）。
+  - **Steel-Trap**：統一為 **「鋼鐵陷阱」**（修正 60 筆「鋼陷阱 / 鐵陷阱 / 鐵甲陷阱」）。
+  - **Ironclad Cordite**：全庫統一為 **「『鐵甲』柯戴特 / 柯戴特」**（修正 57 筆「鋼鐵柯迪特 / 柯迪特 / 考迪特 / 柯泰」；修正 Angela Deth 台詞中將其稱呼為「鋼鐵俠」之重大漫威誤譯）。
+  - **Wesson Family**：隊友露西亞與家族統一為 **「露西亞·韋森 / 韋森」**（修正 29 筆「威森 / 衛森」）。
+* **引號標點結構平整**：
+  - 全數平整歷史自動化修復產生的 **278 筆雙重外層角括號（`「「...」」` -> `「...」`）**，嚴格落實對話與無線電台詞格式鏡像規範。
+* **技能數值描述精修**：
+  - 修正 `perks[42]` 條件贅字為「並在每級同時增加 +0.1 移動距離」。
+* **防回歸黃金測試集**：
+  - 擴充全庫自動化回歸測試至 14 項全域斷言哨兵，確保 0 引擎標記誤譯、0 標籤污染、0 快取落差與 100% 術語一致。
+
+### v1.0.2 (2026-09-18)
+* 修復獨立複核報告所指之 P1 自然語言漏譯（80 筆對白與戰鬥語音）。
+* 修正 `fishlips[144]` 主客體倒置與 `perks[356]` 霰彈槍無端新增之「額外」門檻。
+* 100% 還原 17 筆 `Bank N` 引擎控制標記；清除 20 筆 `<span>` 污染與補齊 `<i>` 斜體格式。
+* 專有名詞對齊：`Liberty Buchanan` 統一為「樂柏蒂·布坎南 / 樂柏蒂」（抽象自由保留）；`Hundred Families` 統一為「百家」。
+
+### v1.0.1 (2026-09-17)
+* 補齊 Doorstop 指定之 Mono 64-bit 執行環境依賴，實現全新乾淨系統一鍵安裝。
+* 強化安裝腳本與還原機制；實裝 Addressables CRC 記憶體繞過。
 
 ---
 
