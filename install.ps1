@@ -1,5 +1,5 @@
 ﻿# ===============================================================================
-#   Wasteland 3 (荒野遊俠 3) - 繁體中文化與字型修復安裝程式 (v1.0.4)
+#   Wasteland 3 (荒野遊俠 3) - 繁體中文化與字型修復安裝程式 (v1.2.0)
 # ===============================================================================
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
@@ -7,7 +7,7 @@ $Host.UI.RawUI.WindowTitle = "荒野遊俠 3 (Wasteland 3) - 繁體中文化與�
 
 Write-Host "===============================================================================" -ForegroundColor Cyan
 Write-Host "  荒野遊俠 3 (Wasteland 3)" -ForegroundColor Yellow
-Write-Host "  繁體中文 (台灣/香港/通用) 本地化模組 + CJK 字型修復 一鍵安裝程式 v1.0.4" -ForegroundColor Yellow
+Write-Host "  繁體中文 (台灣/香港/通用) 本地化模組 + DLC + CJK 字型修復 安裝程式 v1.2.0" -ForegroundColor Yellow
 Write-Host "  Traditional Chinese Localization and CJK Font Fix Installer" -ForegroundColor Cyan
 Write-Host "===============================================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -135,6 +135,8 @@ $srcFontDir = Join-Path $scriptDir "font_engine"
 
 $bundleName = "oei_assets_stringtabledata_portuguese_a7cac1038f64de16710ef4c000600b90.bundle"
 $srcBundle = Join-Path $srcLocDir $bundleName
+$srcDlc1Bundle = Join-Path $srcLocDir "DLC1\oei_dlc1_assets_all.bundle"
+$srcDlc2Bundle = Join-Path $srcLocDir "DLC2\oei_dlc2_assets_all.bundle"
 
 $winHttp = Join-Path $srcFontDir "winhttp.dll"
 $doorstopIni = Join-Path $srcFontDir "doorstop_config.ini"
@@ -144,7 +146,9 @@ $monoLib = Join-Path $srcFontDir "mono\MonoBleedingEdge\EmbedRuntime\mono-2.0-sg
 $monoCorlib = Join-Path $srcFontDir "mono\Managed\mscorlib.dll"
 
 $payloadChecks = @(
-    @{ Path = $srcBundle; Name = "語言包 ($bundleName)" },
+    @{ Path = $srcBundle; Name = "本體語言包 ($bundleName)" },
+    @{ Path = $srcDlc1Bundle; Name = "DLC1 語言包 (鋼鐵鎮之戰 / oei_dlc1_assets_all.bundle)" },
+    @{ Path = $srcDlc2Bundle; Name = "DLC2 語言包 (神聖核爆教團 / oei_dlc2_assets_all.bundle)" },
     @{ Path = $winHttp; Name = "Doorstop 載入器 (winhttp.dll)" },
     @{ Path = $doorstopIni; Name = "Doorstop 設定 (doorstop_config.ini)" },
     @{ Path = $fontAsset; Name = "CJK 字型資產 (arialuni_sdf_u2019)" },
@@ -192,7 +196,33 @@ if ((Test-Path -LiteralPath $destBundlePath) -and (-not (Test-Path -LiteralPath 
 }
 
 Copy-Item -LiteralPath $srcBundle -Destination $destBundlePath -Force
-Write-Host "      -> 語言包部署完成！(覆蓋條目: 81,272 條繁體中文字串)" -ForegroundColor Green
+Write-Host "      -> 本體語言包部署完成！(語料 81,203 列)" -ForegroundColor Green
+
+# 4b. 自動偵測並部署 DLC1 / DLC2 語言包
+$dlcInstalled = @()
+$dlcSpecs = @(
+    @{ Label = "DLC1 鋼鐵鎮之戰"; Rel = "DLC1\oei_dlc1_assets_all.bundle"; Src = $srcDlc1Bundle },
+    @{ Label = "DLC2 神聖核爆教團"; Rel = "DLC2\oei_dlc2_assets_all.bundle"; Src = $srcDlc2Bundle }
+)
+foreach ($dlc in $dlcSpecs) {
+    $destDlc = Join-Path $destBundleDir $dlc.Rel
+    if (Test-Path -LiteralPath $destDlc) {
+        $bakDlc = $destDlc + ".original.bak"
+        if (-not (Test-Path -LiteralPath $bakDlc)) {
+            $srcHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $dlc.Src).Hash
+            $curHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $destDlc).Hash
+            if ($srcHash -ne $curHash) {
+                Write-Host "      -> 備份 $($dlc.Label) 原始檔案至: $($dlc.Rel).original.bak" -ForegroundColor Gray
+                Copy-Item -LiteralPath $destDlc -Destination $bakDlc -Force
+            }
+        }
+        Copy-Item -LiteralPath $dlc.Src -Destination $destDlc -Force
+        Write-Host "      -> $($dlc.Label) 語言包部署完成！" -ForegroundColor Green
+        $dlcInstalled += @{ Path = $destDlc; Name = "$($dlc.Label) 語言包 Bundle" }
+    } else {
+        Write-Host "      -> 未偵測到 $($dlc.Label)，已略過。" -ForegroundColor Gray
+    }
+}
 
 # 5. 部署字型引擎與 BepInEx 插件
 Write-Host ""
@@ -226,7 +256,7 @@ $verifyItems = @(
     @{ Path = (Join-Path $gameDir "mono\Managed\mscorlib.dll"); Name = "Mono 基礎庫 (mscorlib.dll)" },
     @{ Path = (Join-Path $gameDir "BepInEx\core\BepInEx.IL2CPP.dll"); Name = "BepInEx 核心" },
     @{ Path = (Join-Path $gameDir "BepInEx\plugins\WL3CJKFontPatcher.dll"); Name = "字型修補插件" }
-)
+) + $dlcInstalled
 
 $allOk = $true
 foreach ($v in $verifyItems) {

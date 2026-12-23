@@ -31,9 +31,9 @@
 本專案為《荒野遊俠 3》（*Wasteland 3*）提供全文本**完整繁體中文本地化支援**，並內建動態 CJK 字型修復與 Addressables 繞過引擎，解決官方預設未支援中文字型而導致方框（□）或缺字的問題。
 
 * **適用版本**：*Wasteland 3*（Steam / GOG 最新官方正式版相容）
-* **支援範圍**：支援全 DLC（包含《鋼鐵鎮之爭 / The Steeltown》與《聖光神聖復興 / Cult of the Holy Radiation》）及純本體。
+* **支援範圍**：支援全 DLC（包含《鋼鐵鎮之戰 / The Battle of Steeltown》與《神聖核爆教團 / Cult of the Holy Detonation》）及純本體。
 * **語言槽位**：替換葡萄牙語槽位（Português）。
-* **翻譯規模**：涵蓋全遊戲共 **81,272 條**字串、**1,761 張**字串表（含主線劇情、全支線任務、對白分支、隊友閒聊、物品技能、終端機日誌、世界觀典籍與使用者介面）。
+* **翻譯規模**：本體 **81,203 條**字串（1,761 張表）＋ **DLC1 + DLC2 新增 26,085 條**本地化字串（合計 **107,288 條**繁體中文字串，涵蓋主線劇情、兩大 DLC 全劇情與支線、技能狀態、道具裝備、終端機日誌、博物館展品、戰鬥語音與介面）。
 * **文本校對**：經過上下文校對與格式排查，盡可能保留廢土特有的黑色幽默、俚語與專屬術語風格。
 * **字型技術**：採用開源 BepInEx / Doorstop 架構，動態掛載 TextMeshPro CJK 字型資產並無損繞過 Addressables 雜湊檢驗，不修改官方 catalog.json 核心檔案，安全純淨。
 
@@ -42,9 +42,9 @@
 ### 【English】
 This project provides a complete Traditional Chinese localization for *Wasteland 3*, integrated with a dynamic runtime CJK font patcher and Addressables asset bundle bypass loader.
 
-* **Target Game**: *Wasteland 3* (Steam / GOG, Latest Version, Base game + All DLCs supported)
+* **Target Game**: *Wasteland 3* (Steam / GOG, Latest Version, Base game + DLC1 *The Battle of Steeltown* + DLC2 *Cult of the Holy Detonation*)
 * **Language Slot**: Replaces Portuguese (Português)
-* **Translation Coverage**: **81,272 strings** across 1,761 tables (main storylines, side quests, branching dialogues, companion banter, UI, terminals, perks, and items).
+* **Translation Coverage**: **107,288 strings** (`81,203` base game across 1,761 tables + `26,085` DLC1 & DLC2 localized entries — double-blind reviewed with Qwen4 × Grok 4.7 × `composer-2.5`).
 * **Font Mechanism**: Uses BepInEx / Doorstop loader to dynamically register CJK font fallback in memory, allowing pristine Chinese typography with zero font clipping or missing glyph boxes.
 
 ---
@@ -53,7 +53,7 @@ This project provides a complete Traditional Chinese localization for *Wasteland
 
 ### 【繁體中文】
 1. **下載與解壓縮**：
-   - 前往本倉庫的 [Releases 頁面](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases) 下載最新版本的壓縮包 Wasteland3_Traditional_Chinese_Mod_v1.0.4.zip。
+   - 前往本倉庫的 [Releases 頁面](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases) 下載最新版本的壓縮包 Wasteland3_Traditional_Chinese_Mod_v1.2.0.zip。
    - 解壓縮至任意資料夾（無論放在桌面、下載區或任何路徑皆可）。
 2. **執行一鍵安裝**：
    - 雙擊執行目錄中的 一鍵安裝.bat。
@@ -71,7 +71,7 @@ This project provides a complete Traditional Chinese localization for *Wasteland
 
 ### 【English】
 1. **Download & Extract**:
-   - Download Wasteland3_Traditional_Chinese_Mod_v1.0.3.zip from [Releases](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases).
+   - Download Wasteland3_Traditional_Chinese_Mod_v1.2.0.zip from [Releases](https://github.com/KenAir/Wasteland3_Traditional_Chinese_Mod/releases).
    - Extract the archive to any folder.
 2. **Run Installer**:
    - Double-click 一鍵安裝.bat.
@@ -138,6 +138,47 @@ This project provides a complete Traditional Chinese localization for *Wasteland
 ---
 
 ## 🔄 版本更新歷程 / Release Changelog
+
+### v1.2.0 (2026-12-23)
+
+* **DLC1 + DLC2 雲端 Grok 4.7 獨立盲譯 ＋ 第三方 `composer-2.5` 雙盲對照審核定稿**：
+  - 在 `v1.1.0` 本地分層思考翻譯（Qwen4-35B-A3B）基礎上，另以 **Grok 4.7（`grok-4.7-medium-fast`）** 獨立盲譯全部 `25,137` 條 DLC 文本（**0 失敗**）。
+  - 將「本地 Qwen4」與「雲端 Grok 4.7」以 50/50 隨機匿名化為 `cand_1` / `cand_2`，交由獨立第三方模型 **`composer-2.5`** 逐條雙盲裁決（去重後 `21,019` 組）：
+    - **DLC1（13,520 組唯一條目）**：完全一致 `1,308`｜機械勝出 `12`（本地）｜盲評勝出：**Grok 4.7 `7,916` / 本地 Qwen4 `4,042` / 融合 `242`**
+    - **DLC2（7,499 組唯一條目）**：完全一致 `936`｜機械勝出 `28`（本地）｜盲評勝出：**Grok 4.7 `4,392` / 本地 Qwen4 `1,992` / 融合 `151`**
+  - 統一修正雙盲合併後 **`600` 處 `遊騎兵 → 遊俠`** 與 `1` 處 `鋼鐵城 → 鋼鐵鎮`，並通過 `audit_dlc.py` 三維驗證（**`missing=0`、`P0=0`、`P1=0`**；`P2_GLOSSARY` 由 60 筆降至 41 筆）。
+  - 附帶完整雙盲對照報告：`BILINGUAL_REVIEW_LIST_v1.2.0_dlc_double_blind.md` 與 `bilingual_review_list_v1.2.0_dlc_double_blind.csv`（UTF-8 BOM，25,137 列）。
+
+### v1.1.0 (2026-12-23)
+
+* **真正補完兩大 DLC 完整繁體中文化（新增 26,085 條本地化字串）**：
+  - 補齊先前未提取與封裝的兩包獨立 DLC Addressables 字串 Bundle：
+    - **DLC1《鋼鐵鎮之戰 / The Battle of Steeltown》**（`DLC1/oei_dlc1_assets_all.bundle`）：**15,771 條**本地化字串（含 659 條複用本體譯文、3 條官方葡文獨有戰鬥語音補譯、以及官方葡文漏翻的 1,816 條德文實裝對白）。
+    - **DLC2《神聖核爆教團 / Cult of the Holy Detonation》**（`DLC2/oei_dlc2_assets_all.bundle`）：**10,314 條**本地化字串（含 289 條複用本體譯文、1 條官方葡文獨有任務條目補譯、以及大量 EN-only 技能/狀態/基地對話/戰鬥語音）。
+  - 嚴格保持引擎控制標記、除錯節點與教團虛構咒語原樣不翻，且**無需修改 `catalog.json`**（兩包 DLC Bundle 原本即為 `m_Crc=0` / `m_UseCrcForCachedBundles=false`）。
+  - 採用 **分層思考本機翻譯（LM Studio `qwen/qwen4-35b-a3b`）** ＋ **2,548 字校準簡體哨兵三維 QA 閘門**，達成 `missing=0`、`P0=0`、`P1=0`、0 簡體專用字殘留、0 葡文殘留。
+  - **安裝／還原器升級**：`install.ps1` 與 `uninstall.ps1` 支援自動偵測玩家是否安裝 DLC1 / DLC2，分別安全備份 `.original.bak`、部署與一鍵還原；純本體玩家自動略過。
+  - **發布對照檔**：隨更新附帶 `BILINGUAL_REVIEW_LIST_v1.1.0_dlc.md` 與 `bilingual_review_list_v1.1.0_dlc.csv`（UTF-8 BOM，收錄全部 26,085 條新增中英對照）。
+  - **自動化測試**：新增 `tests/test_wasteland3_dlc_rules.py` 涵蓋兩包 DLC 語料與 Bundle 回讀 0 差異驗證。
+
+### v1.0.5 (2026-10-03)
+
+* **繁體字形一致性修復與術語收斂（173 列 / 6 個批次）**：
+  - **簡體專用字清除（全庫 53 列）**：移除非中文慣用之簡體字專用字形 —— `们 么 这 妈 会 没 维 欢 个 为 晒 奥 夸 点 尔 当 时 温 给 愿 瓮 帮 侥 罗 据 复` 等 26 種。刻意覆寫 OpenCC 的自動轉換兩處：`为 → 為`（語料 為 4,623 筆 / 爲 0 筆，故採正字「為」而非簡轉繁的「爲」）、`复 → 覆`（「反復無常」正解為反覆）。
+  - **合法繁體字保留證據化**：經全語料交叉引用實測確認 `群 吃 台 里 伙 采 祢 皂 吁 栗 麽 范 熏 佣` 共 9 種為正當繁體字，**維持原樣不動**（例如 373 筆「丑」全為小丑、82 筆「標準」已正確使用），避免以簡繁轉換工具全庫覆寫造成「兩台護衛車」被誤改為「兩臺護衛車」之類的退化。
+  - **`痴 → 癡` 全語料統一（63 列）**：依使用者裁示統一為單一正字寫法，涵蓋 白痴／痴呆／痴迷／愚痴／痴人說夢 全部詞形，殘留 `痴` 為 0。
+  - **專名收斂**：
+    - `Radiant Father`（27 列）統一為 **「輝光聖父」**，並修正前一批次誤用簡體 `圣` 之缺陷。
+    - `Cheyenne`（7 列）統一為 **「夏安山」**；經查核保留 `夏安基地`、`夏安那個鬼地方` 等非術語分裂用法。
+    - `Gwendolyn Reed`（3 列）統一為 **「關朵琳·里德」**。
+  - **依語境的異體字修正（20 列）**：`僱傭兵`／`兇手`／`佔有`／`樸素`。
+    整批置換方案經實測否決 —— 全庫 `僱主` = 0 而 `雇主` = 3，整批改會造出錯詞；`凶` 在「凶險／吉凶」為正確繁體（`兇險` = 0），僅「殺人」義需要 `兇`。
+* **已知限制（非缺陷，經評估後接受）**：
+  - 官方 ARIALUNI SDF 字型資產之 `characterTable` 僅含 33,932 個字形，不含全形標點（`，` `？` `！` `：` `（）` 等）與 `…` `—`，故這些標點於遊戲畫面中**不會顯示**（靜默留白，非亂碼或方框）。經評估，補上字形必須改用遊戲未安裝之 Arial Unicode MS 進行離線烘焙，產出字形與原字型不一致，且需隨補丁分發自製字型檔導致玩家環境相容性風險——相較於純外觀的標點符號缺失，此取捨不划算，故維持官方原版字型。
+* **品質保證體系升級**：
+  - 自動化黃金防回歸測試集由 50 項擴充至 **60 項**全域斷言哨兵，新增簡體字残留、合法繁體字保留、專名統一、碼位釘死（含 `兇`=U+5147 / `凶`=U+51F6 / `癡`=U+7661）等防護規則。
+  - 新增專屬驗證工具：語言包與安裝套件之位元組級回讀比對，確保發佈內容與語料完全一致。
+* **統計數據更新**：翻譯規模由 81,272 條更正為 **81,203 條**（與語料實際筆數一致）。
 
 ### v1.0.4 (2026-09-18)
 * **全庫 100% 逐鍵審核與精修結案（Batch A–H 完整閉環）**：

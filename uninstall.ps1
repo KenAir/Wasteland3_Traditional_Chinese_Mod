@@ -1,12 +1,12 @@
 ﻿# ===============================================================================
-#   Wasteland 3 (荒野遊俠 3) - 繁體中文化與字型修復還原程式 (v1.0.1)
+#   Wasteland 3 (荒野遊俠 3) - 繁體中文化與字型修復還原程式 (v1.2.0)
 # ===============================================================================
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
 $Host.UI.RawUI.WindowTitle = "荒野遊俠 3 (Wasteland 3) - 還原原始官方設定"
 
 Write-Host "===============================================================================" -ForegroundColor Cyan
-Write-Host "  荒野遊俠 3 (Wasteland 3) - 模組安全還原程式 (Uninstaller) v1.0.1" -ForegroundColor Yellow
+Write-Host "  荒野遊俠 3 (Wasteland 3) - 模組安全還原程式 (Uninstaller) v1.2.0" -ForegroundColor Yellow
 Write-Host "===============================================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -92,13 +92,26 @@ $destBundleDir = Join-Path $gameDir "WL3_Data\StreamingAssets\aa\StandaloneWindo
 $destBundlePath = Join-Path $destBundleDir $bundleName
 $bakBundlePath = Join-Path $destBundleDir ($bundleName + ".original.bak")
 
-Write-Host "[1/2] 還原語言包..." -ForegroundColor Cyan
+Write-Host "[1/2] 還原語言包（本體與 DLC）..." -ForegroundColor Cyan
 if (Test-Path -LiteralPath $bakBundlePath) {
     Copy-Item -LiteralPath $bakBundlePath -Destination $destBundlePath -Force
     Remove-Item -LiteralPath $bakBundlePath -Force
-    Write-Host "      -> 語言包已還原回官方原始檔案！" -ForegroundColor Green
+    Write-Host "      -> 本體語言包已還原回官方原始檔案！" -ForegroundColor Green
 } else {
-    Write-Host "      -> 未發現備份檔案 .original.bak，保留現有檔案。" -ForegroundColor Yellow
+    Write-Host "      -> 未發現本體備份檔案 .original.bak，保留現有檔案。" -ForegroundColor Yellow
+}
+
+foreach ($dlc in @(
+    @{ Label = "DLC1 鋼鐵鎮之戰"; Rel = "DLC1\oei_dlc1_assets_all.bundle" },
+    @{ Label = "DLC2 神聖核爆教團"; Rel = "DLC2\oei_dlc2_assets_all.bundle" }
+)) {
+    $dlcPath = Join-Path $destBundleDir $dlc.Rel
+    $dlcBak = $dlcPath + ".original.bak"
+    if (Test-Path -LiteralPath $dlcBak) {
+        Copy-Item -LiteralPath $dlcBak -Destination $dlcPath -Force
+        Remove-Item -LiteralPath $dlcBak -Force
+        Write-Host "      -> $($dlc.Label) 已還原回官方原始檔案！" -ForegroundColor Green
+    }
 }
 
 # 4. 精準安全移除字型注入組件（嚴格保護其他 Mod）
